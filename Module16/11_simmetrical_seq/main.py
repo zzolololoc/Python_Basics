@@ -5,25 +5,23 @@ quantity_numbers = int(input("Введите кол-во чисел: "))
 for i in range(quantity_numbers):
     numbers = int(input(f"число {i + 1}: "))
     a.append(numbers)
-
-for start_index in range(len(a)):
-    min_idx = start_index
-    max_idx = len(a) - 1
-    while min_idx < max_idx and a[min_idx] == a[max_idx]:
-        min_idx += 1
-        max_idx -= 1
-    if min_idx >= max_idx:
-        for add_index in range(start_index - 1, -1, -1):
-            b.append(a[add_index])
-        break
+if a == a[::-1]:
+    print("Последовательность уже симетрична")
 else:
-    for add_index in range(len(a) - 2, -1, -1):
-        b.append(a[add_index])
+    b = []
+    for i in range(len(a)):
+        subsequence = a[i:]
+        if subsequence == subsequence[::-1]:
+            elements_to_add = a[:i]
+            b = elements_to_add[::-1]
+            break
+    else:
+        b = a[:-1][::-1]
+        print(b)
 
-
-print(f"Последовательность {a}"
-      f"\nНужно прописать чисел: {len(b)}"
-      f"\nСами числа: {b}")
+    print(f"Последовательность {a}"
+          f"\nНужно прописать чисел: {len(b)}"
+          f"\nСами числа: {b}")
 
 
 
