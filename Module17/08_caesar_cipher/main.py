@@ -32,3 +32,4 @@ decoder_copy = "".join(encryption_result)
 
 decoder_result = decoder(decoder_copy,shift)
 print(f"Расшифровка: {''.join(decoder_result)}")
+
