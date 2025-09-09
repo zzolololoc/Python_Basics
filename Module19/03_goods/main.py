@@ -1,3 +1,6 @@
+import json
+from itertools import product
+
 goods = {
     'Лампа': '12345',
     'Стол': '23456',
@@ -25,3 +28,26 @@ store = {
 }
 
 # TODO здесь писать код
+
+#
+def cost_calculation():
+    total_price = dict()
+    for key,value in goods.items():
+        total_summ = 0
+        total_quantity = 0
+        product = store[goods[key]]
+        for products in product:
+            quantity = products["quantity"]
+            price = products["price"]
+            total_summ += quantity * price
+            total_quantity += quantity
+
+        total_price[key] = {"name": key, "count": total_quantity, "total_cost": total_summ}
+    return total_price
+
+
+total_price = cost_calculation()
+
+# Удобный принт через json
+print(json.dumps(total_price, ensure_ascii=False,indent=4))
+
