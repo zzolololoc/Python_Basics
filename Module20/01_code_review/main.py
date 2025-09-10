@@ -1,3 +1,5 @@
+import json
+
 students = {
     1: {
         'name': 'Bob',
@@ -20,25 +22,22 @@ students = {
 }
 
 
-def f(dict):
+def sort_student(dict):
     lst = []
     string = ''
-    for i in dict:
-        lst += (dict[i]['interests'])
-        string += dict[i]['surname']
-    cnt = 0
-    for s in string:
-        cnt += 1
-    return lst, cnt
+    pairs = []
+    for key in dict:
+        lst += (dict[key]['interests'])
+        string += dict[key]['surname']
+        pairs.append((key, students[key]['age']))
+    return lst, len(string), pairs
 
 
-pairs = []
-for i in students:
-    pairs += (i, students[i]['age'])
+my_lst, total_l_surname, pairs = sort_student(students)
 
 
-my_lst = f(students)[0]
-l = f(students)[1]
-print(my_lst, l)
+print(f'Список пар "ID студента — возраст": {pairs}')
+print(f"Полный список интересов всех студентов: {my_lst}")
+print(f"Общая длина всех фамилий студентов: {total_l_surname}")
 
 # TODO исправить код

@@ -5,3 +5,27 @@ players = {
 }
 
 # TODO здесь писать код
+
+# Через апенды и временный список
+# def my_tuple(data):
+#     merged_data = []
+#     for key, value in data.items():
+#         temp = []
+#         for name in key:
+#             temp.append(name)
+#         for score in value:
+#             temp.append(score)
+#         merged_data.append(tuple(temp))
+#     return merged_data
+
+
+# через складывание кортежей (что более быстро и лаконично)
+# def my_tuple(data):
+#     merged_data = []
+#     for key, value in data.items():
+#         merged_data.append(key + value)
+#     return merged_data
+
+
+
+print(my_tuple(players))
