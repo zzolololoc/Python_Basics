@@ -68,3 +68,4 @@ print(m1 * m3)
 
 print("Транспонирование матрицы 1:")
 print(m1.transpose())
+
