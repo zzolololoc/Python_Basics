@@ -1,4 +1,3 @@
-# TODO здесь писать код
 class Cell:
     def __init__(self, number):
         self.number = number  # номер клетки

@@ -1,4 +1,3 @@
-# TODO здесь писать код
 
 class Parents:
     def __init__(self, name, age, child_characters):
@@ -48,7 +47,7 @@ def main():
     children_list = [
         ["Никита", 4, True, False],
         ["Яна", 5, False, True],
-        ["Ебучий Кирилл", 12, False, False]
+        ["Кирилл", 12, False, False]
     ]
     mother = Parents("Ольга", 34, children_list)
     while True:

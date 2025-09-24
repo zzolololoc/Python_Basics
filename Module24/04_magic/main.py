@@ -1,4 +1,3 @@
-# TODO здесь писать код
 class BaseElem:
     elem = None
     def __str__(self):
@@ -66,4 +65,4 @@ water = Water()
 fire = Fire()
 earth = Earth()
 air = Air()
-
+print(water + earth)

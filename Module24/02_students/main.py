@@ -1,4 +1,3 @@
-# TODO здесь писать код
 
 class Student:
 
