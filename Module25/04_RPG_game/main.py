@@ -7,12 +7,13 @@ def one_year_of_war():
     # Ниже приведен пример составления команды
     # Вы можете изменять состав команды, НО размер команды не должен быть более 5.
 
+
     tank = Tank("Танк Пётр")
-    attacker = Attacker("Убийца Ольга")
-    second_attacker = Attacker("Убийца Траур")
-    healer = Healer("Монах Игнат")
-    second_healer = Healer("Монах Ирэна")
-    good_team = [tank, attacker, second_attacker, second_healer, healer]
+    healer_1 = Healer("Саппорт Ольга")
+    healer_2 = Healer("Саппорт Траур")
+    healer_3 = Healer("Саппорт Игнат")
+    healer_4 = Healer("Саппорт Ирэна")
+    good_team = [tank, healer_1, healer_2, healer_3, healer_4]
 
     # Код ниже изменять нельзя!
 
