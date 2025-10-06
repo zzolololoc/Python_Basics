@@ -1,7 +1,7 @@
 # TODO здесь писать код
 from abc import ABC, abstractmethod
 import math
-class Shape:
+class Shape(ABC):
     @abstractmethod
     def area(self):
         pass
@@ -9,16 +9,21 @@ class Shape:
 class Circle(Shape):
 
     def __init__(self, radius):
-        self.radius = radius
-
+        if isinstance(radius, int):
+            self.radius = radius
+        else:
+            raise TypeError('radius must be a number')
     def area(self):
         square = math.pi * self.radius ** 2
         return square
 
 class Rectangle(Shape):
     def __init__(self, width, height):
-        self.width = width
-        self.height = height
+        if isinstance(width, int) and isinstance(height, int):
+            self.width = width
+            self.height = height
+        else:
+            raise TypeError('width and height must be integers')
 
     def area(self):
         square = self.width * self.height
@@ -26,8 +31,11 @@ class Rectangle(Shape):
 
 class Triangle(Shape):
     def __init__(self, width, height):
-        self.width = width
-        self.height = height
+        if isinstance(width, int) and isinstance(height, int):
+            self.width = width
+            self.height = height
+        else:
+            raise TypeError('width and height must be integers')
 
     def area(self):
         square = (self.width * self.height) // 2
