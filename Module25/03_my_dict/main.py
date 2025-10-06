@@ -6,14 +6,7 @@ class MyDict(dict):
     Дочерний класс Класса dict
     """
     def get(self, key, default=0):
-        """
-        изменен метод get
-        возвращает теперь 0 вместо None
-        """
-        if key in self.keys():
-            return self[key]
-        else:
-            return default
+        return super().get(key, default)
 
 
 
