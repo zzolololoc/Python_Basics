@@ -1,16 +1,33 @@
 # TODO здесь писать код
+import os
+import pathlib
+from data.text_generator import error_generator
 
 
-# При помощи модуля os (и функции join) сформируйте пути до файлов work_logs.txt и output.txt в папке data
-# (output.txt может не быть в папке data, но его нужно будет там создать, при помощи кода)
-input_file_path = ...
-output_file_path = ...
-# Документация по join https://docs-python.ru/standart-library/modul-os-path-python/funktsija-join-modulja-os-path/
+def error_log_generator(file_path: str) -> str:
+    """Функция для записи ошибок в отдельный txt файл"""
+    with open(file_path, 'r') as path:
+        for line in path:
+            if "ERROR" in line:
+                yield line
 
-# Не забудьте проверить наличие файлов перед тем как начать работу с ними
-# https://docs-python.ru/standart-library/modul-os-path-python/funktsija-exists-modulja-os-path/
+def main():
+    """Мейн который использует функцию из другого файла чтоб сгенерировать файл (если такого нет) и использует функции"""
+    input_file_path = os.path.join(pathlib.Path(__file__).parent.absolute(),'data', 'work_logs.txt')
+    if not os.path.exists(input_file_path):
+        error_generator(input_file_path)
+    output_file_path = os.path.join(pathlib.Path(__file__).parent.absolute(), 'output.txt')
+    try:
+        with open(output_file_path, 'w') as output:
+            for error_line in error_log_generator(input_file_path):
+                output.write(error_line)
+        print("Файл успешно обработан.")
+    except FileNotFoundError:
+        error_generator(input_file_path)
+        error_log_generator(output_file_path)
+    except Exception:
+        print("Непредвиденная ошибка")
 
-with open(output_file_path, 'w') as output:
-    for error_line in error_log_generator(input_file_path):
-        output.write(error_line)
-print("Файл успешно обработан.")
+
+if __name__ == '__main__':
+    main()
