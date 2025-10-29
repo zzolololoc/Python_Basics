@@ -1,6 +1,6 @@
 # TODO здесь писать код
 import time
-from functools import wraps
+from functools import wraps, update_wrapper
 
 
 class LoggerDecorator:
@@ -8,7 +8,7 @@ class LoggerDecorator:
 
     def __init__(self, func):
         self.func = func
-        wraps(func)(self)
+        update_wrapper(self, func)
 
     def __call__(self, *args, **kwargs):
         """Вызывает функцию с логированием аргументов и времени выполнения."""
@@ -44,3 +44,6 @@ def complex_algorithm(first_number: int, second_number: int) -> int:
 
 if __name__ == "__main__":
     algorithm_result = complex_algorithm(10, 50)
+
+    print(complex_algorithm.__name__)
+    print(complex_algorithm.__doc__)

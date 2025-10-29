@@ -7,14 +7,21 @@ def singleton(cls: Type) -> Callable:
     Гарантирует, что будет существовать только один экземпляр класса.
     """
     instance: Any = None
+    original_new = cls.__new__
 
-    def wrapper(*args, **kwargs) -> Any:
+
+    def wrapper(cls_, *args, **kwargs) -> Any:
         nonlocal instance
         if instance is None:
-            instance = cls(*args, **kwargs)
+            if original_new is object.__new__:
+                instance = original_new(cls_)
+            else:
+                instance = original_new(cls_, *args, **kwargs)
         return instance
 
-    return wrapper
+
+    cls.__new__ = wrapper
+    return cls
 
 
 @singleton
