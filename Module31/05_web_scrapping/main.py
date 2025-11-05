@@ -2,7 +2,7 @@ import json
 
 import requests
 import re
-# TODO здесь писать код
+
 # В данном случае запрос request.get заменен на загрзку сайта из файла html
 def search(header="h3", site=False, file=False):
     """

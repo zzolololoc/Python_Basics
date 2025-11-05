@@ -1,7 +1,7 @@
 import json
 
 import requests
-# TODO здесь писать код
+
 
 
 star_wars_api = requests.get("https://www.swapi.tech/api/starships/12")
